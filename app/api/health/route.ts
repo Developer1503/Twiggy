@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { count } from "drizzle-orm";
 import { db } from "@/db";
+import { ensureSchemaAndSeed } from "@/db/bootstrap";
 import { restaurants, users } from "@/db/schema";
 
 export async function GET() {
@@ -22,6 +23,7 @@ export async function GET() {
   }
 
   try {
+    await ensureSchemaAndSeed();
     const [restCount] = await db.select({ value: count() }).from(restaurants);
     const [userCount] = await db.select({ value: count() }).from(users);
     return NextResponse.json({

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ensureSchemaAndSeed } from "@/db/bootstrap";
 import { createEvalToken } from "@/lib/auth";
 import { CommerceError } from "@/lib/commerce";
 import { handleApiError } from "@/lib/http";
@@ -6,6 +7,7 @@ import type { DietType } from "@/db/schema";
 
 export async function POST(req: NextRequest) {
   try {
+    await ensureSchemaAndSeed();
     const body = (await req.json()) as {
       diet?: DietType;
       allergens?: string[];

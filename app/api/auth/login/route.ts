@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ensureSchemaAndSeed } from "@/db/bootstrap";
 import { loginUser } from "@/lib/auth";
 import { CommerceError } from "@/lib/commerce";
 import { handleApiError } from "@/lib/http";
 
 export async function POST(req: NextRequest) {
   try {
+    await ensureSchemaAndSeed();
     const body = (await req.json()) as { email?: string; password?: string };
     if (!body.email || !body.password) {
       throw new CommerceError(

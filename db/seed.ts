@@ -4,6 +4,8 @@ import path from "node:path";
 import { sql } from "drizzle-orm";
 import { createDb, type Database } from "./index";
 import { restaurants, dishes, type VegType } from "./schema";
+import bundledRestaurants from "@/twiggy_genie_v1/restaurants.json";
+import bundledDishes from "@/twiggy_genie_v1/dishes.json";
 
 export interface RawRestaurant {
   id: string;
@@ -32,23 +34,30 @@ export interface RawDish {
   rating: number;
 }
 
-export function loadSeedData(dataDir = path.resolve(process.cwd(), "twiggy_genie_v1")) {
-  const restaurantsPath = path.join(dataDir, "restaurants.json");
-  const dishesPath = path.join(dataDir, "dishes.json");
+export function loadSeedData(dataDir?: string) {
+  if (dataDir) {
+    const restaurantsPath = path.join(dataDir, "restaurants.json");
+    const dishesPath = path.join(dataDir, "dishes.json");
 
-  const rawRestaurants = JSON.parse(
-    fs.readFileSync(restaurantsPath, "utf-8")
-  ) as RawRestaurant[];
-  const rawDishes = JSON.parse(
-    fs.readFileSync(dishesPath, "utf-8")
-  ) as RawDish[];
+    const rawRestaurants = JSON.parse(
+      fs.readFileSync(restaurantsPath, "utf-8")
+    ) as RawRestaurant[];
+    const rawDishes = JSON.parse(
+      fs.readFileSync(dishesPath, "utf-8")
+    ) as RawDish[];
 
-  return { rawRestaurants, rawDishes };
+    return { rawRestaurants, rawDishes };
+  }
+
+  return {
+    rawRestaurants: bundledRestaurants as RawRestaurant[],
+    rawDishes: bundledDishes as RawDish[],
+  };
 }
 
 export async function seedDatabase(
   db: Database,
-  dataDir = path.resolve(process.cwd(), "twiggy_genie_v1")
+  dataDir?: string
 ) {
   const { rawRestaurants, rawDishes } = loadSeedData(dataDir);
 
