@@ -31,3 +31,15 @@ export {
   type OrderStatus,
   type OrderSummary,
 } from "./orders";
+export {
+  HIGH_VALUE_THRESHOLD,
+  PREVIEW_TTL_MINUTES,
+  isDishDietCompatible,
+  assertDishSafeForUser,
+  computeCartHash,
+} from "./guardrails";
+export {
+  previewOrder,
+  placeOrder,
+  type OrderPreviewResult,
+} from "./checkout";

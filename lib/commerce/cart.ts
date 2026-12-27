@@ -4,6 +4,7 @@ import { cartItems, carts, dishes, restaurants, type VegType } from "@/db/schema
 import type { PublicUser } from "../auth";
 import { CommerceError } from "./errors";
 import { calculateDeliveryEtaMinutes } from "./eta";
+import { assertDishSafeForUser } from "./guardrails";
 
 export interface CartItemView {
   dishId: string;
@@ -164,6 +165,13 @@ export async function addToCart(
       "Search for open restaurants instead."
     );
   }
+
+  assertDishSafeForUser(user, {
+    name: dish.name,
+    vegType: dish.vegType,
+    jainFriendly: dish.jainFriendly,
+    allergens: dish.allergens,
+  });
 
   let [cart] = await database
     .select()
