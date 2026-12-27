@@ -1,9 +1,33 @@
-import { Pool } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-serverless";
+import { Pool } from "pg";
+import { drizzle } from "drizzle-orm/node-postgres";
 import * as schema from "./schema";
 
 let poolInstance: Pool | null = null;
 let dbInstance: ReturnType<typeof drizzle<typeof schema>> | null = null;
+
+function sanitizeConnectionString(raw: string): string {
+  const trimmed = raw.trim().replace(/^['"]|['"]$/g, "");
+  // node-postgres does not support channel_binding=require in older SCRAM flows; sslmode=require is sufficient
+  try {
+    const url = new URL(trimmed);
+    url.searchParams.delete("channel_binding");
+    return url.toString();
+  } catch {
+    return trimmed;
+  }
+}
+
+function buildPool(rawConnectionString: string): Pool {
+  const connectionString = sanitizeConnectionString(rawConnectionString);
+  const needsSsl =
+    connectionString.includes("sslmode=require") ||
+    connectionString.includes("neon.tech");
+  return new Pool({
+    connectionString,
+    ssl: needsSsl ? { rejectUnauthorized: false } : undefined,
+    max: 5,
+  });
+}
 
 function getPool(): Pool {
   if (!poolInstance) {
@@ -11,7 +35,7 @@ function getPool(): Pool {
     if (!connectionString) {
       throw new Error("DATABASE_URL environment variable is not set");
     }
-    poolInstance = new Pool({ connectionString });
+    poolInstance = buildPool(connectionString);
   }
   return poolInstance;
 }
@@ -24,7 +48,7 @@ function getDb() {
 }
 
 export function createDb(connectionString?: string) {
-  const pool = connectionString ? new Pool({ connectionString }) : getPool();
+  const pool = connectionString ? buildPool(connectionString) : getPool();
   return { db: drizzle(pool, { schema }), pool };
 }
 

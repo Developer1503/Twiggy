@@ -33,6 +33,7 @@ export async function GET() {
     });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
+    const safeDetail = msg.replace(/postgres(ql)?:\/\/\S+/gi, "[redacted]");
     return NextResponse.json(
       {
         ok: false,
@@ -41,6 +42,7 @@ export async function GET() {
         error: /does not exist/i.test(msg)
           ? "Database tables not pushed yet. Run `npm run db:push && npm run seed`."
           : "Database connection failed.",
+        detail: safeDetail,
       },
       { status: 500 }
     );
