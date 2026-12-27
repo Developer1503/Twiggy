@@ -51,8 +51,9 @@ export async function POST(req: NextRequest) {
     const clientToClose = mcpClient;
     mcpClient = null;
 
+    const modelId = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const result = streamText({
-      model: google("gemini-2.5-flash"),
+      model: google(modelId),
       system: buildGenieSystemPrompt(user),
       messages: await convertToModelMessages(messages),
       tools: gatedTools,
