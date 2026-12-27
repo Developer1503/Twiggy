@@ -300,6 +300,21 @@ export async function updateCartItemQuantity(
       return addToCart(user, { dishId, quantity }, database);
     }
 
+    const [dish] = await database
+      .select()
+      .from(dishes)
+      .where(eq(dishes.id, dishId))
+      .limit(1);
+
+    if (dish) {
+      assertDishSafeForUser(user, {
+        name: dish.name,
+        vegType: dish.vegType,
+        jainFriendly: dish.jainFriendly,
+        allergens: dish.allergens,
+      });
+    }
+
     await database
       .update(cartItems)
       .set({ quantity, updatedAt: new Date() })
