@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SpecularButton from "./SpecularButton";
 import {
   AllergenChipSelector,
   BudgetControl,
@@ -278,14 +279,18 @@ export function LandingAuth({
 
             <BudgetControl value={budget} onChange={setBudget} />
 
-            <button
+            <SpecularButton
               type="submit"
+              size="lg"
               disabled={loading}
-              className="tg-btn-primary"
-              style={{ width: "100%", padding: "12px", fontSize: 15 }}
+              tint="#f97316"
+              tintOpacity={0.24}
+              lineColor="#fb923c"
+              baseColor="#c2410c"
+              style={{ width: "100%" }}
             >
               {loading ? "Starting Genie..." : "Start Ordering →"}
-            </button>
+            </SpecularButton>
           </form>
         )}
 
@@ -311,14 +316,18 @@ export function LandingAuth({
                 onChange={(e) => setPassword(e.target.value)}
               />
             </label>
-            <button
+            <SpecularButton
               type="submit"
+              size="lg"
               disabled={loading}
-              className="tg-btn-primary"
-              style={{ marginTop: 6, padding: "12px", fontSize: 15 }}
+              tint="#f97316"
+              tintOpacity={0.24}
+              lineColor="#fb923c"
+              baseColor="#c2410c"
+              style={{ width: "100%", marginTop: 6 }}
             >
               {loading ? "Logging in..." : "Log In"}
-            </button>
+            </SpecularButton>
           </form>
         )}
 
@@ -363,14 +372,18 @@ export function LandingAuth({
             <DietSelectorCards value={diet} onChange={setDiet} />
             <AllergenChipSelector selected={allergens} onChange={setAllergens} />
             <BudgetControl value={budget} onChange={setBudget} />
-            <button
+            <SpecularButton
               type="submit"
+              size="lg"
               disabled={loading}
-              className="tg-btn-primary"
-              style={{ marginTop: 4, padding: "12px", fontSize: 15 }}
+              tint="#f97316"
+              tintOpacity={0.24}
+              lineColor="#fb923c"
+              baseColor="#c2410c"
+              style={{ width: "100%", marginTop: 4 }}
             >
               {loading ? "Creating Account..." : "Create Account"}
-            </button>
+            </SpecularButton>
           </form>
         )}
       </section>

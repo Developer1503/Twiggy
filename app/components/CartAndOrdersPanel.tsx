@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SpecularButton from "./SpecularButton";
 import type { CartView, OrderPreviewView, OrderSummary } from "./types";
 
 const ORDER_STEPS = [
@@ -290,15 +291,19 @@ export function CartAndOrdersPanel({
             </div>
 
             {!preview ? (
-              <button
+              <SpecularButton
                 type="button"
+                size="md"
                 disabled={busy}
                 onClick={handlePreview}
-                className="tg-btn-primary"
+                tint="#f97316"
+                tintOpacity={0.24}
+                lineColor="#fb923c"
+                baseColor="#c2410c"
                 style={{ width: "100%", marginTop: 4 }}
               >
                 {busy ? "Creating Preview..." : "Preview Order"}
-              </button>
+              </SpecularButton>
             ) : (
               <div
                 style={{
@@ -335,15 +340,19 @@ export function CartAndOrdersPanel({
                   </label>
                 )}
                 <div style={{ display: "flex", gap: 8 }}>
-                  <button
+                  <SpecularButton
                     type="button"
+                    size="md"
                     disabled={busy}
                     onClick={handlePlaceOrder}
-                    className="tg-btn-primary"
+                    tint="#f97316"
+                    tintOpacity={0.24}
+                    lineColor="#fb923c"
+                    baseColor="#c2410c"
                     style={{ flex: 1 }}
                   >
                     {busy ? "Placing..." : `Confirm & Pay ₹${preview.totalAmount}`}
-                  </button>
+                  </SpecularButton>
                   <button
                     type="button"
                     disabled={busy}

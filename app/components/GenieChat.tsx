@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
+import SpecularButton from "./SpecularButton";
 import {
   DefaultChatTransport,
   getToolOrDynamicToolName,
@@ -171,9 +172,13 @@ function InlineToolCards({
         <div style={{ color: "var(--text-secondary)", marginTop: 2 }}>
           ETA ~{p.estimatedMinutes}m · {p.deliveryAddress}
         </div>
-        <button
+        <SpecularButton
           type="button"
-          className="tg-btn-primary"
+          size="sm"
+          tint="#f97316"
+          tintOpacity={0.24}
+          lineColor="#fb923c"
+          baseColor="#c2410c"
           onClick={() =>
             onQuickSend(
               p.requiresHighValueConfirmation
@@ -181,12 +186,12 @@ function InlineToolCards({
                 : "Yes, confirm and place this order."
             )
           }
-          style={{ marginTop: 8, padding: "6px 12px", fontSize: 12 }}
+          style={{ marginTop: 8 }}
         >
           {p.requiresHighValueConfirmation
             ? `Confirm Exact Total ₹${p.totalAmount}`
             : `Approve & Place ₹${p.totalAmount}`}
-        </button>
+        </SpecularButton>
       </div>
     );
   }
@@ -515,14 +520,17 @@ export function GenieChat({
           disabled={isBusy}
           style={{ flex: 1 }}
         />
-        <button
+        <SpecularButton
           type="submit"
+          size="md"
           disabled={isBusy || !input.trim()}
-          className="tg-btn-primary"
-          style={{ padding: "10px 20px" }}
+          tint="#f97316"
+          tintOpacity={0.24}
+          lineColor="#fb923c"
+          baseColor="#c2410c"
         >
           {isBusy ? "..." : "Send"}
-        </button>
+        </SpecularButton>
       </form>
     </section>
   );

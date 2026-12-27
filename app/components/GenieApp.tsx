@@ -10,6 +10,7 @@ import {
   DietSelectorCards,
 } from "./PreferenceControls";
 import { RestaurantExplorer } from "./RestaurantExplorer";
+import SpecularButton from "./SpecularButton";
 import {
   CITIES,
   type CartView,
@@ -253,9 +254,17 @@ function Workspace({
             >
               Cancel
             </button>
-            <button type="submit" disabled={savingProfile} className="tg-btn-primary">
+            <SpecularButton
+              type="submit"
+              size="md"
+              disabled={savingProfile}
+              tint="#f97316"
+              tintOpacity={0.24}
+              lineColor="#fb923c"
+              baseColor="#c2410c"
+            >
               {savingProfile ? "Saving..." : "Save Profile"}
-            </button>
+            </SpecularButton>
           </div>
         </form>
       )}
