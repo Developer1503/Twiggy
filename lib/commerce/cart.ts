@@ -119,10 +119,18 @@ export async function viewCart(
 
 export async function addToCart(
   user: PublicUser,
-  input: { dishId: string; quantity?: number; replaceIfDifferentRestaurant?: boolean },
+  input: {
+    dishId: string;
+    quantity?: number;
+    setQuantity?: boolean;
+    replaceIfDifferentRestaurant?: boolean;
+  },
   database: Database = defaultDb
 ): Promise<CartView> {
   const quantity = input.quantity ?? 1;
+  if (input.setQuantity) {
+    return updateCartItemQuantity(user, input.dishId, quantity, database);
+  }
   if (!Number.isInteger(quantity) || quantity < 1) {
     throw new CommerceError(
       "INVALID_QUANTITY",

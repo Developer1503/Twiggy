@@ -213,12 +213,16 @@ export function createTwiggyMcpServer(user: PublicUser): McpServer {
   server.registerTool(
     "add_to_cart",
     {
-      title: "Add Dish to Cart",
+      title: "Add or Update Dish in Cart",
       description:
-        "Add a dish to the user's cart. Enforces diet, allergen, open-restaurant, and single-restaurant-per-cart guardrails.",
+        "Add a dish to the user's cart, or set its exact quantity (use setQuantity: true and quantity: 0 to remove an item). Enforces diet, allergen, open-restaurant, and single-restaurant-per-cart guardrails.",
       inputSchema: z.object({
         dishId: z.string().describe("Dish ID (e.g. D0001)."),
-        quantity: z.number().int().min(1).default(1).describe("Quantity to add (default 1)."),
+        quantity: z.number().int().min(0).default(1).describe("Quantity to add (or exact quantity when setQuantity is true; 0 removes the item)."),
+        setQuantity: z
+          .boolean()
+          .optional()
+          .describe("Set true to set exact quantity (e.g. 'make it two' or 0 to remove) instead of adding."),
         replaceIfDifferentRestaurant: z
           .boolean()
           .optional()
