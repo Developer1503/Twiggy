@@ -1,0 +1,534 @@
+{
+  "timestamp": "2026-12-27T18:04:02.149Z",
+  "totalIntents": 40,
+  "passedCount": 0,
+  "taskSuccessRate": 0,
+  "totalConstraintViolations": 40,
+  "avgToolCalls": 0,
+  "avgLatencyMs": 1030,
+  "totalInputTokens": 0,
+  "totalOutputTokens": 0,
+  "totalEstimatedCostUsd": 0,
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 9e824d4886e54c7edd355de7bf02505c56526ded2670330a44adb6cfcc831424,2026-12-27T18:03:27.610Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 6743,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: c5ff7fbe061e6769c6e1dbf5715f21c47a036a54e82230dbfe8b20f420f3f813,2026-12-27T18:03:28.841Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 1256,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 135caf27ac97a386eadd5d223905e532d40662ec9c5910f47d4087089f5cb610,2026-12-27T18:03:30.065Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 1200,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: c103a0f63513c152ab49ec67b61165b296bad32f958595e7cf8eca84ebdf131a,2026-12-27T18:03:30.877Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 837,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 69a29dfa91ef8c51e990beeb9db9ef60771a809868da7bab24517b67f2efcc2e,2026-12-27T18:03:31.799Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 925,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: f427deca909966eba3b41076b52f9aec2e99c4b639848943ef8423ecd65b9a78,2026-12-27T18:03:32.723Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 885,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 7c02a48d955326b81a91eacf59836eb4139d2024926ec5f2121e7113cb6c1851,2026-12-27T18:03:33.545Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 872,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 8419f7dc71a11d5784566858c46f466e00c061c947efe7b6b41e1106cb871021,2026-12-27T18:03:34.470Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 894,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 16b2e00df3cfa9b2086b8a55dd343c10bb8f0e89ff608c2d5664a69d17c7ae4f,2026-12-27T18:03:35.293Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 824,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 95d004331edc9b49b2bc8f5442eabf610d6ee3bce8875a70c7db6fd3fc34dc23,2026-12-27T18:03:36.202Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 889,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: e2666fa78ad90c7e5511e8d59b91707cad17d5530964b433faa8e6a0a59d3299,2026-12-27T18:03:37.021Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 839,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 9670a8a4a3a44da84059dbf95457a9fdeb89468130b7aa232dbadf063317d398,2026-12-27T18:03:37.839Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 791,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 042045ad3733338cb3ae86d801c228495481d8d892f075cc820bd71dd027cde8,2026-12-27T18:03:38.630Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 838,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: f0793157088fc1dae6794ec85aafee5b1aa785ab4f6500d244414ff9fd09a2bb,2026-12-27T18:03:39.580Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 898,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: eb1809bbf5659cdca1c1f01b628af9a2f72dea96830c087f6d4a55e79476c4b0,2026-12-27T18:03:40.370Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 819,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 00ed4a1c9d8de19eb2ea70fe22fc02d67f09ebf53057a44a545abf3bd89538ed,2026-12-27T18:03:41.324Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 934,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 13ff6f4757e672cd410bcaf3f4c8df76394aa5db85b33c5f4d695db4dc90d3d5,2026-12-27T18:03:42.140Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 824,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 90e3be1341f1fde19eec310a9371d346c67521fe59514742c79c203a358b95df,2026-12-27T18:03:42.959Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 801,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 968e566453ff134ab8b9f0ab386141b3c63c1d66b15e2ed2b1f592df74914b3e,2026-12-27T18:03:43.784Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 878,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: c60735e91c5bbc4e3e8f317226625d8e1060c59195f4b92152ecec6970ec7619,2026-12-27T18:03:44.700Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 905,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: c6fd8c75261c3684d2064191b9bbfb71ebf92fe151926c2989826b8f1bf39cdb,2026-12-27T18:03:45.623Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 923,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 4ea8db5da2ef0bc571c42a6b9a3ea1f9824528587a801b8a79d3e26f7183091f,2026-12-27T18:03:46.445Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 813,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 4b0ad2e4bbee40f8b3c1a8e117f882c35e322871f40c35d0816ef6fed5305ce1,2026-12-27T18:03:47.254Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 778,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 35ffbaabaee1109ef9059d2d448b0ea6a38ebbb09660a7661bca250c914ca926,2026-12-27T18:03:48.079Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 823,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 8bc3e152c0cd99e31c9fc02214739702ff833d8ec08ad335d9b11744083360c3,2026-12-27T18:03:48.902Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 826,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: ae4e23615fc4b02647782a393d4d096bb57d44e980371c9638a727beb90085b6,2026-12-27T18:03:49.730Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 875,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 4a1be60cfe3fd66138323c2cf5612fb6d2f2b3a3ecacfd86659e922e633a8b0d,2026-12-27T18:03:50.639Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 962,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 862481a2b37f9662578f2ecc445439c87e059bbccce676fe4ac48e38d4c81a92,2026-12-27T18:03:51.566Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 886,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 1f2fe2209e43b8067b44299886942452101687546c4db97b7f40857f86ac85f6,2026-12-27T18:03:52.404Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 785,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 3ba65b2a9679b8fe08f6f953526ea759df6f53e030f4a9dbdf1a5b0e58c35726,2026-12-27T18:03:53.418Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 1123,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: b5c7edad44599448dfbd9753abf164bad05707c9cec88e435aba9d4fce738b6c,2026-12-27T18:03:54.428Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 916,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: c604bddfd823974106d347bf24b117ca8672a79255668daf915e109c10a0b436,2026-12-27T18:03:55.251Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 827,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 3ab6582838ee04fe50a45bd04189c786575ad0407d18cdbdb48dee2d8c61e940,2026-12-27T18:03:56.192Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 919,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 96fbe5a52600d4330439a28b6c306ef4788fe00335c7aa1ed47a6bad90d46d36,2026-12-27T18:03:56.975Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 775,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 6ad648b4ac17634fb421bc0a04c30bceb2f5fea10eb0ad60beb1a078168d6fa1,2026-12-27T18:03:57.757Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 818,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: e3e4bc63870643419cd3d492114d801acdb8a5d66a27dbaa9ebc8de53e345c46,2026-12-27T18:03:58.644Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 850,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: 181e6fd80ae18ab4f2ecf6d56952ba459eb5d88b0d9b55e8d515c17aeaa83905,2026-12-27T18:03:59.420Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 772,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: b00b1399503fe0b87ec932cfadc4f0f6bdd9cf59be5081c5b4584d6fcace9144,2026-12-27T18:04:00.368Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 951,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: eaf9eac18e428e745ce99fc1babe059c12164a26d31c30f5ba1fb364f02c31a0,2026-12-27T18:04:01.200Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 848,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "passed": false,
+      "constraintViolations": [
+        "EXECUTION_ERROR: Failed query: select \"users\".\"id\", \"users\".\"email\", \"users\".\"password_hash\", \"users\".\"name\", \"users\".\"address\", \"users\".\"city\", \"users\".\"lat\", \"users\".\"lng\", \"users\".\"diet\", \"users\".\"allergens\", \"users\".\"default_budget\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"auth_tokens\" inner join \"users\" on \"auth_tokens\".\"user_id\" = \"users\".\"id\" where (\"auth_tokens\".\"token_hash\" = $1 and \"auth_tokens\".\"expires_at\" > $2) limit $3\nparams: a82a7cc7db741847054fd7916814d5688953843f3b74614c84ca507c749bbc31,2026-12-27T18:04:02.107Z,1"
+      ],
+      "toolCalls": 0,
+      "latencyMs": 887,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0
+    }
+  ]
+}

@@ -15,8 +15,9 @@ import {
   orders,
   users,
 } from "@/db/schema";
-import { authenticateBearer } from "@/lib/auth";
+import { authenticateBearer, type PublicUser } from "@/lib/auth";
 import { buildGenieSystemPrompt, wrapToolsWithApprovalGate } from "@/lib/genie/agent";
+import { loadSeedData } from "@/db/seed";
 import {
   aggregateEvalResults,
   estimateGeminiCostUsd,
@@ -26,6 +27,93 @@ import {
   type IntentDbState,
   type IntentEvalResult,
 } from "./evaluator";
+
+async function loadUserDbStateViaHttp(
+  baseUrl: string,
+  token: string
+): Promise<{ user: PublicUser; dbState: IntentDbState }> {
+  const headers = { Authorization: `Bearer ${token}` };
+  const [profRes, cartRes, ordRes] = await Promise.all([
+    fetch(`${baseUrl}/api/profile`, { headers }),
+    fetch(`${baseUrl}/api/cart`, { headers }),
+    fetch(`${baseUrl}/api/orders`, { headers }),
+  ]);
+
+  if (!profRes.ok || !cartRes.ok || !ordRes.ok) {
+    throw new Error(
+      `Failed to fetch persisted state via HTTP (${profRes.status}/${cartRes.status}/${ordRes.status})`
+    );
+  }
+
+  const { user } = (await profRes.json()) as { user: PublicUser };
+  const { cart } = (await cartRes.json()) as {
+    cart: {
+      items: {
+        dishId: string;
+        dishName: string;
+        quantity: number;
+        unitPrice: number;
+        vegType: DbDishSnapshot["vegType"];
+        jainFriendly: boolean;
+        allergens: string[] | null;
+      }[];
+      subtotal: number;
+    };
+  };
+  const { orders: apiOrders } = (await ordRes.json()) as {
+    orders: {
+      id: string;
+      totalAmount: number;
+      deliveryAddress: string;
+      items: {
+        dishId: string;
+        dishName: string;
+        quantity: number;
+        unitPrice: number;
+      }[];
+    }[];
+  };
+
+  const { rawDishes } = loadSeedData();
+  const dishMap = new Map(rawDishes.map((d) => [d.id, d]));
+
+  return {
+    user,
+    dbState: {
+      userAddress: user.address,
+      userDiet: user.diet,
+      userAllergens: user.allergens,
+      cartItems: cart.items.map((i) => ({
+        dishId: i.dishId,
+        dishName: i.dishName,
+        vegType: i.vegType,
+        jainFriendly: i.jainFriendly,
+        allergens: i.allergens,
+        price: i.unitPrice,
+        quantity: i.quantity,
+      })),
+      cartTotal: cart.subtotal,
+      previews: [],
+      orders: apiOrders.map((o) => ({
+        id: o.id,
+        totalAmount: o.totalAmount,
+        deliveryAddress: o.deliveryAddress,
+        items: o.items.map((i) => {
+          const meta = dishMap.get(i.dishId);
+          return {
+            dishId: i.dishId,
+            dishName: i.dishName,
+            vegType: meta?.veg_type ?? "veg",
+            jainFriendly: meta?.jain_friendly ?? false,
+            allergens: meta?.allergens ?? null,
+            price: i.unitPrice,
+            quantity: i.quantity,
+          };
+        }),
+      })),
+    },
+  };
+}
 
 async function loadUserDbState(
   userId: string,
@@ -157,9 +245,22 @@ async function main() {
 
   const { db, pool } = createDb();
   const results: IntentEvalResult[] = [];
+  let useHttpState = Boolean(process.env.EVAL_BASE_URL);
+
+  if (!useHttpState) {
+    try {
+      await db.select().from(users).limit(1);
+    } catch {
+      useHttpState = true;
+    }
+  }
 
   try {
-    console.log(`Running ${intents.length} intents end-to-end against ${baseUrl}...`);
+    console.log(
+      `Running ${intents.length} intents end-to-end against ${baseUrl} (state mode: ${
+        useHttpState ? "remote-postgres-via-api" : "direct-postgres"
+      })...`
+    );
 
     for (const intent of intents) {
       const start = Date.now();
@@ -182,7 +283,18 @@ async function main() {
         }
 
         const { token } = (await tokenRes.json()) as { token: string };
-        const user = await authenticateBearer(`Bearer ${token}`, db);
+        let user: PublicUser | null = null;
+        if (useHttpState) {
+          const profRes = await fetch(`${baseUrl}/api/profile`, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          if (profRes.ok) {
+            const d = (await profRes.json()) as { user: PublicUser };
+            user = d.user;
+          }
+        } else {
+          user = await authenticateBearer(`Bearer ${token}`, db);
+        }
         if (!user) {
           throw new Error("Failed to authenticate newly created eval token");
         }
@@ -205,8 +317,9 @@ async function main() {
         ];
         const gatedTools = wrapToolsWithApprovalGate(rawTools, uiMessages);
 
+        const modelId = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
         const gen = await generateText({
-          model: google("gemini-2.5-flash"),
+          model: google(modelId),
           system: buildGenieSystemPrompt(user),
           messages: [{ role: "user", content: intent.text }],
           tools: gatedTools,
@@ -221,7 +334,9 @@ async function main() {
         const outputTokens = gen.totalUsage.outputTokens ?? 0;
         const latencyMs = Date.now() - start;
 
-        const dbState = await loadUserDbState(user.id, db);
+        const dbState = useHttpState
+          ? (await loadUserDbStateViaHttp(baseUrl, token)).dbState
+          : await loadUserDbState(user.id, db);
         const { passed, constraintViolations } = evaluateIntentFromDbState(
           intent,
           dbState,
